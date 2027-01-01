@@ -1,0 +1,924 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\CP}{\mathcal{CP}}
+\newcommand{\DNN}{\mathcal{DNN}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[Extendibility of bivariate extreme-value copulas]{Infinite extendibility of bivariate extreme-value copulas with finitely supported spectral measure}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{January 2027}
+\subjclass[2020]{60G70, 60G09, 62H05, 15B48}
+\keywords{Extreme-value copula, exchangeability, extendibility, max-stable sequence, spectral measure, completely positive matrix}
+
+\begin{document}
+
+\begin{abstract}
+A bivariate extreme-value copula is infinitely extendible if it is the
+distribution of the first two terms of an infinite exchangeable sequence. Mai
+asked for an effective criterion that decides this. We give one for copulas
+whose spectral measure has finite support; general spectral measures and higher
+dimensions remain open. The criterion asks for a completely positive matrix,
+indexed by \(1\) and the ratios \((1-q)/q\) of the atoms \(q\in(0,\tfrac12)\),
+with a prescribed trace and a prescribed sum over the pairs with each ratio. It
+is explicit for every support with at most two pairs of off-centre atoms. With
+at most three pairs it is a semidefinite feasibility problem, while for four
+pairs whose ratios are \(r,r^2,r^3,r^4\) the semidefinite relaxation is
+strictly weaker.
+\end{abstract}
+
+\maketitle
+\markboth{Extendibility of bivariate extreme-value copulas}{Extendibility of bivariate extreme-value copulas}
+
+\section{Introduction}\label{sec:introduction}
+
+\phantomsection\label{def:C}Let \(C\) be an exchangeable bivariate
+extreme-value copula,
+\[
+C(u,v)=\exp\{-\ell(-\log u,-\log v)\},
+\]
+\phantomsection\label{def:l}where \(\ell\) is its stable tail dependence
+function. \phantomsection\label{def:nu}There is a unique probability measure
+\(\nu\) on \([0,1]\), invariant under \(q\mapsto1-q\), such that
+\begin{equation}\label{eq:spectral}
+\ell(x,y)=2\int_{[0,1]}\max\{xq,\,y(1-q)\}\,\nu(dq),\qquad x,y\ge0;
+\end{equation}
+see \cite{GS}. We call \(\nu\) the spectral measure of \(C\).
+\phantomsection\label{def:ext}The copula is \emph{infinitely extendible} if
+there is an infinite exchangeable sequence \(U_1,U_2,\dots\) of uniform random
+variables such that \((U_1,U_2)\) has distribution function \(C\). Nothing is
+assumed here about the higher-dimensional distributions of the sequence. By de
+Finetti's theorem the two coordinates of such a pair can be taken conditionally
+independent and identically distributed.
+
+Mai \cite[Section~7.2]{MaiSurvey} asks for practically useful criteria that
+decide whether a given law of a parametric or semiparametric family is of this
+kind, and points out that for extreme-value copulas the problem is open and
+non-trivial even in dimension two. The same survey
+\cite[Section~7.1]{MaiSurvey} asks when densities that are products of
+functions of the order statistics are extendible; a criterion for that family
+is given in \cite{ShmaloOrder}. Mai's representation theorem
+\cite[Theorem~2.2]{MaiCanonical}, which rests on \cite{MaiSchererIDT} and is
+recalled as Theorem~\ref{thm:canonical} below, describes all infinite
+exchangeable sequences whose finite-dimensional distributions are extreme-value
+copulas. It does not say how to decide whether a given \(\nu\) arises from
+one of them. Mai and Scherer \cite{MaiScherer} showed that not every
+exchangeable bivariate extreme-value copula is infinitely extendible, and
+proved a necessary condition \cite[Lemma~3.2]{MaiScherer}: if \(\nu\) has
+finite support and \(C\) is extendible, then
+\begin{equation}\label{eq:old}
+\nu\{q\}\le\frac{\nu\{1/2\}}{2\sqrt{q(1-q)}},\qquad 0<q<1,
+\end{equation}
+with a companion inequality for densities. Sharp bounds for exchangeable
+min-stable sequences in terms of their extremal coefficients are given in
+\cite{MaiBounds}; the input there is different from a given bivariate law.
+
+\subsection*{The criterion}
+We prove that for finitely supported \(\nu\) infinite extendibility is
+equivalent to the existence of a completely positive matrix with linear
+constraints read off from \(\nu\). The representation theorem writes an
+extendible \(\nu\) as a mixture of the measures coming from independent and
+identically distributed generators. The substitution \eqref{eq:tilt} then
+turns each generator into a rank-one completely positive matrix and makes the
+constraints linear. For a pair with finitely many values, extendibility is
+complete positivity of its probability matrix
+\cite[Example~1.22]{MaiSurvey}; here the spectral measure leads to a condition
+of the same kind.
+
+Suppose that \(\nu\) has finite support.
+\phantomsection\label{def:data}Put
+\[
+e=\nu\{0\}+\nu\{1\},\qquad c_0=\nu\{1/2\},\qquad
+R=\Bigl\{\tfrac{1-q}{q}:\ 0<q<\tfrac12,\ \nu\{q\}>0\Bigr\},
+\]
+and for \(r\in R\) put
+\[
+q_r=\frac1{1+r},\qquad m_r=\nu\{q_r\}=\nu\{1-q_r\},\qquad
+c_r=\frac{2\sqrt r}{1+r}\,m_r=2\sqrt{q_r(1-q_r)}\,m_r.
+\]
+Thus \(e+c_0+2\sum_{r\in R}m_r=1\). \phantomsection\label{def:V}Let
+\(a_1<\dots<a_n\) be the elements of \(V=\{1\}\cup R\), so that \(n=|R|+1\).
+\phantomsection\label{def:CP}A symmetric \(n\times n\) matrix is
+\emph{completely positive} if it is a finite sum of matrices \(vv^{\mathsf T}\)
+with \(v\in[0,\infty)^n\); these matrices form the closed convex cone \(\CP_n\)
+\cite{BSM}.
+
+\begin{theorem}\label{thm:cp}
+Let \(\nu\) have finite support. The copula \(C\) is infinitely extendible if
+and only if there is \(D\in\CP_n\) such that
+\begin{align}
+\tr D&=c_0,\label{eq:trace}\\
+D_{ij}&=0\quad\text{whenever }i<j\text{ and }a_j/a_i\notin R,\label{eq:zeros}\\
+\sum_{i<j,\ a_j/a_i=r}D_{ij}&=c_r\quad\text{for every }r\in R.\label{eq:edges}
+\end{align}
+In this case an extension can be built from independence and at most
+\(n(n+1)/2\) generators of the form \(\E\max_j x_jX_j\), with independent and
+identically distributed \(X_j\), each taking at most \(n\) positive values.
+\end{theorem}
+
+\phantomsection\label{def:A}The data are easy to read off from the Pickands function
+\(A(z)=\ell(z,1-z)\), which is piecewise linear in this case: for \(0<z<1\)
+the mass \(\nu\{z\}\) is half the jump of \(A'\) at \(z\), and
+\(e=1+A'(0+)\). Indeed, the integrand in \eqref{eq:spectral}, as a function
+of \(z\), has a single change of slope, of size one, at \(z=1-q\).
+
+Section~\ref{sec:extension} shows that an arbitrary exchangeable extension can
+always be replaced by one inside the extreme-value family, a fact stated for
+min-stable exponential laws in \cite{MaiSchererIDT} and noted for copulas in
+\cite[Section~1]{MaiCanonical}, and
+Section~\ref{sec:proof} proves Theorem~\ref{thm:cp}.
+Section~\ref{sec:explicit} gives explicit conditions: a sharp bound that
+improves \eqref{eq:old} by a factor depending on the support, a necessary and
+sufficient inequality when no element of \(R\) is a product of two elements of
+\(R\), and a formula when \(R=\{r,r^2\}\). Together these cover all \(\nu\)
+with at most two pairs \(\{q,1-q\}\) of atoms outside \(\{0,1/2,1\}\).
+Section~\ref{sec:sdp} gives a condition under which complete positivity may be
+replaced by the semidefinite condition, and a case where it may not. Examples
+are in Section~\ref{sec:examples} and open problems in
+Section~\ref{sec:open}.
+
+\section{Extensions can be taken in the extreme-value family}\label{sec:extension}
+
+The representation theorem concerns sequences all of whose finite-dimensional
+distributions are extreme-value copulas, while the definition of extendibility
+allows any exchangeable sequence. Mai and Scherer \cite{MaiScherer} use the
+former, narrower notion. The two agree, as noted in
+\cite[Section~1]{MaiCanonical}. For min-stable multivariate
+exponential laws, which carry the same dependence structures, this is stated by
+Mai and Scherer \cite{MaiSchererIDT} and recorded in
+\cite[Theorem~3.3(a)]{MaiHabil}. We include a short proof.
+
+\begin{lemma}\label{lem:bridge}
+If a \(d\)-variate extreme-value copula is the \(d\)-dimensional distribution
+of an infinite exchangeable uniform sequence, then it is the \(d\)-dimensional
+distribution of an infinite exchangeable uniform sequence all of whose
+finite-dimensional distribution functions are extreme-value copulas.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:Ck}Let \(U_1,U_2,\dots\) be the given sequence, let
+\(C_k\) be the distribution function of \((U_1,\dots,U_k)\), and let
+\(\ell_d\) be the stable tail dependence function of \(C_d\).
+\phantomsection\label{def:g}For \(t>0\) and \(x\in[0,\infty)^k\) put
+\[
+g_{t,k}(x)=\frac{1-C_k(e^{-tx_1},\dots,e^{-tx_k})}{t}.
+\]
+This is \(t^{-1}\) times the probability that \(U_j>e^{-tx_j}\) for some
+\(j\le k\), so that
+\[
+|g_{t,k}(x)-g_{t,k}(y)|\le\sum_{j\le k}|x_j-y_j|,\qquad
+\max_{j\le k}\frac{1-e^{-tx_j}}{t}\le g_{t,k}(x)\le
+\sum_{j\le k}\frac{1-e^{-tx_j}}{t}.
+\]
+For every \(a>0\) the function \(\exp\{-ag_{t,k}\}\) is a survival function on
+\([0,\infty]^k\): it belongs to the coordinatewise minimum of a
+Poisson\((a/t)\) number of independent copies of the vector
+\(t^{-1}(-\log U_1,\dots,-\log U_k)\), the empty minimum being infinite. By
+the Arzel\`a--Ascoli theorem and a diagonal argument there is a sequence
+\(t\downarrow0\) along which \(g_{t,k}\) converges locally uniformly, for every
+\(k\), to a function \(g_k\). The \(g_k\) are symmetric and consistent,
+\(g_{k+1}(x,0)=g_k(x)\), and satisfy
+\(\max_jx_j\le g_k(x)\le\sum_jx_j\). Since the limits are continuous and the
+one-dimensional survival functions tend to \(e^{-as}\), each
+\(\exp(-ag_k)\) is the survival function of a random vector in
+\([0,\infty)^k\). Moreover
+\(g_{t,d}=t^{-1}(1-e^{-t\ell_d})\), so that \(g_d=\ell_d\).
+
+\phantomsection\label{def:h}Next put
+\[
+h_{T,k}(x)=\frac1T\int_0^Te^{-s}g_k(e^sx)\,ds.
+\]
+Again \(\exp(-ah_{T,k})\) is a survival function for every \(a>0\): for a
+Riemann sum it is a product of survival functions of the form
+\(x\mapsto\exp\{-a'g_k(e^sx)\}\), which corresponds to the minimum of
+independent vectors, and one passes to the limit. The functions \(h_{T,k}\)
+are symmetric, consistent, uniformly Lipschitz and lie between \(\max_jx_j\)
+and \(\sum_jx_j\). Choose \(T\to\infty\) along which \(h_{T,k}\) converges
+locally uniformly, for every \(k\), to a function \(h_k\). A shift of the
+variable of integration gives, for \(c>0\),
+\[
+\Bigl|\frac{h_{T,k}(cx)}{c}-h_{T,k}(x)\Bigr|\le
+\frac{2|\log c|}{T}\sum_jx_j ,
+\]
+so that \(h_k(cx)=ch_k(x)\). Since \(g_d=\ell_d\) is homogeneous of degree
+one, \(h_d=\ell_d\). The survival functions \(\exp(-h_k)\) are thus
+consistent, symmetric and min-stable, with standard exponential margins.
+Kolmogorov's theorem gives an exchangeable sequence \(Y_1,Y_2,\dots\) with
+these distributions, and \(\exp(-Y_1),\exp(-Y_2),\dots\) is the required
+sequence.
+\end{proof}
+
+\phantomsection\label{def:Pp}Recall that a random vector \(X\) with values in \((0,\infty)^d\) has a
+min-stable multivariate exponential distribution if
+\(\Pp(X_1>x_1,\dots,X_d>x_d)=\exp\{-\ell(x)\}\) with \(\ell\) homogeneous of
+degree one and positive on every coordinate axis.
+
+\begin{corollary}[{\cite{MaiSchererIDT}, \cite[Theorem~3.3(a)]{MaiHabil}}]\label{cor:minstable}
+If a \(d\)-variate min-stable multivariate exponential vector is the beginning
+of an infinite exchangeable sequence, then it is the beginning of an infinite
+exchangeable sequence all of whose finite-dimensional distributions are
+min-stable multivariate exponential.
+\end{corollary}
+
+\begin{proof}
+The margins of the vector are exponential with a common rate, which we may take
+to be one. If \(Z_1,Z_2,\dots\) is the given sequence, then
+\(e^{-Z_1},e^{-Z_2},\dots\) is uniform and exchangeable, and the distribution
+function of its first \(d\) terms is an extreme-value copula. Apply
+Lemma~\ref{lem:bridge} and take minus logarithms.
+\end{proof}
+
+\begin{theorem}[{Mai \cite[Theorem~2.2]{MaiCanonical}}]\label{thm:canonical}
+\phantomsection\label{def:canon}Let \(U_1,U_2,\dots\) be an exchangeable
+uniform sequence whose finite-dimensional distribution functions are
+extreme-value copulas. Its stable tail dependence functions are
+\[
+\ell_k(x_1,\dots,x_k)=b\sum_{j\le k}x_j+(1-b)\int\E_F\max_{j\le k}x_jX_j\,
+\Lambda(dF),
+\]
+where \(0\le b\le1\), \(\Lambda\) is a probability measure on the set of
+distributions \(F\) on \([0,\infty)\) with mean one, and under \(\E_F\) the
+variables \(X_1,X_2,\dots\) are independent with distribution \(F\).
+\end{theorem}
+
+\section{Proof of the criterion}\label{sec:proof}
+
+\begin{lemma}\label{lem:iid}
+\phantomsection\label{def:XY}Let \(X,Y\) be independent with distribution \(F\) on \([0,\infty)\) of mean
+one.
+\begin{enumerate}
+\item The spectral measure of \((x,y)\mapsto\E\max(xX,yY)\) is
+\phantomsection\label{def:nuF}
+\begin{equation}\label{eq:nuF}
+\nu_F(B)=\E\Bigl[\frac{X+Y}{2}\,
+\mathbf 1\Bigl\{X+Y>0,\ \frac{X}{X+Y}\in B\Bigr\}\Bigr].
+\end{equation}
+\item Suppose that \(\nu\) has finite support and that \(\nu_F\) is supported
+on the atoms of \(\nu\). Then the support of \(F\) has finitely many positive
+points, and \(x/y\in R\) for any two of them with \(x>y\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On \(\{X+Y>0\}\) one has
+\(\max(xX,yY)=(X+Y)\max\{x\tfrac{X}{X+Y},y\tfrac{Y}{X+Y}\}\), and
+\eqref{eq:spectral} holds with \(\nu_F\). The total mass of \(\nu_F\) is
+\(\E(X+Y)/2=1\), and \(\nu_F\) is symmetric because \(X,Y\) are
+exchangeable. This gives (1).
+
+For (2), let \(x,y>0\) be points of the support of \(F\). Small neighbourhoods
+of \(x\) and \(y\) have positive probability and the weight \((X+Y)/2\) is
+positive there, so \(x/(x+y)\) lies in the support of \(\nu_F\). Hence it is
+an atom of \(\nu\). With \(y\) fixed, \(x/(x+y)\) is increasing in \(x\), so
+there are only finitely many such \(x\). If \(x>y\), then \(q=y/(x+y)<1/2\)
+is an atom of \(\nu\) as well, and \(x/y=(1-q)/q\in R\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cp}]
+\emph{Necessity.} \phantomsection\label{def:nuzero}Let \(C\) be extendible. By Lemma~\ref{lem:bridge},
+Theorem~\ref{thm:canonical} and the uniqueness of the spectral measure,
+\[
+\nu=b\,\nu_0+(1-b)\int\nu_F\,\Lambda(dF),\qquad
+\nu_0=\tfrac12(\delta_0+\delta_1).
+\]
+We may assume \(b<1\); otherwise \(c_0=0\) and \(R\) is empty, and \(D=0\)
+works. Since \(\nu\) gives no mass to the complement of its finite set of
+atoms, \(\nu_F\) is supported on these atoms for \(\Lambda\)-almost every
+\(F\). Fix such an \(F\). \phantomsection\label{def:theta}Let
+\(\theta=\Pp_F(X>0)\), let \(s\) be the smallest positive point of its support
+and, using Lemma~\ref{lem:iid}(2), let
+\(p_i=\Pp_F(X=sa_i\mid X>0)\), so that \(\sum_ip_i=1\).
+\phantomsection\label{def:mu}Put \(\mu=\sum_ia_ip_i\). Since \(F\) has mean
+one, \(\theta s\mu=1\). From \eqref{eq:nuF}, the atoms of \(\nu_F\) at \(0\)
+and at \(1\) are \((1-\theta)/2\) each, and for \(0<q<1\)
+\[
+\nu_F\{q\}=\theta\sum_{a_i/(a_i+a_j)=q}\frac{a_i+a_j}{2\mu}\,p_ip_j .
+\]
+\phantomsection\label{def:v}Let \(v_i=p_i\sqrt{a_i/\mu}\). Then
+\begin{equation}\label{eq:tilt}
+\nu_F\{1/2\}=\theta\sum_iv_i^2,\qquad
+\nu_F\{q_r\}=\theta\,\frac{1+r}{2\sqrt r}\sum_{a_j=ra_i}v_iv_j .
+\end{equation}
+By Lemma~\ref{lem:iid}(2), \(v_iv_j=0\) whenever \(i<j\) and
+\(a_j/a_i\notin R\). Set
+\[
+D=(1-b)\int\theta\,vv^{\mathsf T}\,\Lambda(dF).
+\]
+The integrand is measurable in \(F\), belongs to \(\CP_n\) and has trace at
+most one, so \(D\) belongs to the closed convex cone \(\CP_n\). It satisfies
+\eqref{eq:zeros}, and integrating \eqref{eq:tilt} gives \eqref{eq:trace} and
+\eqref{eq:edges}.
+
+\emph{Sufficiency.} Write \(D=\sum_\alpha v^{(\alpha)}v^{(\alpha)\mathsf T}\)
+with non-zero vectors \(v^{(\alpha)}\ge0\). By Carath\'eodory's theorem for
+cones at most \(n(n+1)/2\) terms are needed. By \eqref{eq:zeros}, two
+coordinates \(i<j\) of \(v^{(\alpha)}\) can both be positive only if
+\(a_j/a_i\in R\). Fix \(\alpha\), drop the index, and put
+\phantomsection\label{def:w}
+\[
+\sigma=\sum_i\frac{v_i}{\sqrt{a_i}},\qquad \tau=\sum_i\sqrt{a_i}\,v_i,\qquad
+w=\sigma\tau,\qquad p_i=\frac{v_i}{\sigma\sqrt{a_i}},\qquad
+\mu=\frac{\tau}{\sigma}.
+\]
+Let \(F\) give mass \(p_i\) to \(a_i/\mu\). It has mean one, \(\theta=1\),
+and \(p_i\sqrt{a_i/\mu}=v_i/\sqrt w\). By \eqref{eq:tilt},
+\[
+w\,\nu_F\{1/2\}=\sum_iv_i^2,\qquad
+w\,\nu_F\{q_r\}=\frac{1+r}{2\sqrt r}\sum_{a_j=ra_i}v_iv_j ,
+\]
+and \(\nu_F\) has no atoms outside \(1/2\) and the points \(q_r,1-q_r\),
+\(r\in R\). The weights add up as follows:
+\begin{align*}
+\sum_\alpha w_\alpha
+&=\tr D+\sum_{i<j}\Bigl(\sqrt{a_j/a_i}+\sqrt{a_i/a_j}\Bigr)D_{ij}
+=c_0+\sum_{r\in R}\frac{1+r}{\sqrt r}\,c_r\\
+&=c_0+2\sum_{r\in R}m_r=1-e .
+\end{align*}
+Therefore \(e\nu_0+\sum_\alpha w_\alpha\nu_{F_\alpha}\) is a probability
+measure, and it equals \(\nu\).
+
+\phantomsection\label{def:Z}It remains to construct the sequence. For each \(\alpha\) take a Poisson
+process of unit intensity on \((0,\infty)\) and attach to each of its points
+\(z\) an independent sequence \(Y_1,Y_2,\dots\) of independent variables with
+distribution \(F_\alpha\). Let \(Z^{(\alpha)}_j\) be the infimum of \(z/Y_j\)
+over the points. Then
+\[
+\Pp\bigl(Z^{(\alpha)}_j>x_j,\ j\le k\bigr)
+=\exp\Bigl\{-\E\max_{j\le k}x_jY_j\Bigr\}.
+\]
+Let \(Z^{(0)}_1,Z^{(0)}_2,\dots\) be independent standard exponential
+variables, take all these families independent, and let \(Z_j\) be the minimum
+of \(Z^{(0)}_j/e\) and the numbers \(Z^{(\alpha)}_j/w_\alpha\), a quotient
+with denominator zero being infinite. The sequence \((e^{-Z_j})\) is uniform
+and exchangeable, its finite-dimensional distributions are extreme-value
+copulas, and the spectral measure of the first two terms is \(\nu\).
+\end{proof}
+
+\begin{remark}\label{rem:enlarge}
+In Theorem~\ref{thm:cp} one may replace \(R\) by any finite set of numbers
+larger than one that contains it, with \(m_r=0\) for the new elements; the
+proof is unchanged. When the atoms of \(\nu\) and their masses are algebraic
+numbers, writing \(D\) as a sum of \(n(n+1)/2\) terms \(vv^{\mathsf T}\) turns
+the criterion into a finite system of polynomial equations in non-negative
+unknowns, which is decidable.
+\end{remark}
+
+\section{Explicit criteria}\label{sec:explicit}
+
+\phantomsection\label{def:N}For \(r\in R\) let
+\(N_r=\max\{N\ge2:\ r,r^2,\dots,r^{N-1}\in R\}\).
+
+\begin{theorem}\label{thm:chain}
+If \(C\) is infinitely extendible and \(r\in R\), then
+\begin{equation}\label{eq:chain}
+c_r\le\cos\Bigl(\frac{\pi}{N_r+1}\Bigr)c_0 .
+\end{equation}
+For all \(N\ge2\) and \(r>1\) there is an infinitely extendible copula with
+\(R=\{r,\dots,r^{N-1}\}\) for which equality holds.
+\end{theorem}
+
+\begin{proof}
+Take \(D=\sum vv^{\mathsf T}\) as in Theorem~\ref{thm:cp}. The levels \(a_i\)
+with \(v_i>0\), for a fixed term \(v\), have all their mutual ratios in
+\(R\). Joining \(a_i\) to \(a_j\) when \(a_j=ra_i\) splits them into disjoint
+paths. A path with \(L\) vertices \(x,rx,\dots,r^{L-1}x\) forces
+\(r,\dots,r^{L-1}\in R\), so that \(L\le N_r\). On such a path, with values
+\(z_1,\dots,z_L\) of \(v\),
+\[
+\sum_{j<L}z_jz_{j+1}\le\cos\Bigl(\frac{\pi}{L+1}\Bigr)\sum_{j\le L}z_j^2,
+\]
+because the matrix with entries \(1/2\) next to the diagonal and zero
+elsewhere has the eigenvalues \(\cos(k\pi/(L+1))\), \(1\le k\le L\).
+Summing over the paths and over the terms gives \eqref{eq:chain}.
+
+For equality let \(D=\lambda vv^{\mathsf T}\) on the levels
+\(1,r,\dots,r^{N-1}\), with \(v_j=\sin(j\pi/(N+1))\) and \(\lambda>0\) small.
+The construction in the proof of Theorem~\ref{thm:cp} gives a copula with
+\(R=\{r,\dots,r^{N-1}\}\), \(N_r=N\), \(c_0=\lambda\sum_jv_j^2\) and
+\(c_r=\lambda\sum_{j<N}v_jv_{j+1}\).
+\end{proof}
+
+The bound \eqref{eq:old} says that \(c_r\le c_0\). If \(r^2\notin R\), then
+\eqref{eq:chain} reads \(c_r\le c_0/2\).
+
+\begin{theorem}\label{thm:trianglefree}
+Suppose that \(rs\notin R\) for all \(r,s\in R\), including \(r=s\). Then
+\(C\) is infinitely extendible if and only if
+\begin{equation}\label{eq:joint}
+c_0\ge2\sum_{r\in R}c_r=\sum_{r\in R}4\sqrt{q_r(1-q_r)}\,m_r .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Three positive coordinates of a term \(v\), at levels \(a<b<c\), would give
+\(b/a,\ c/b,\ c/a\in R\) with \((b/a)(c/b)=c/a\). So each term has at most
+two positive coordinates, and then twice the off-diagonal product is at most
+the squared norm. Summing over the terms gives \eqref{eq:joint}. Conversely,
+for each \(r\in R\) take \(v=\sqrt{c_r}\) at the levels \(1\) and \(r\) and
+zero elsewhere, and add a term at the level \(1\) alone with squared norm
+\(c_0-2\sum_rc_r\).
+\end{proof}
+
+In particular, if \(R\) is empty then \(C\) is always extendible.
+
+\begin{corollary}\label{cor:one}
+Let \(\nu\) be supported on \(\{0,q,1/2,1-q,1\}\) with \(0<q<1/2\), and put
+\(m=\nu\{q\}\). Then \(C\) is infinitely extendible if and only if
+\(c_0\ge4\sqrt{q(1-q)}\,m\). If moreover \(\nu\{0\}=\nu\{1\}=0\), this means
+\[
+\nu\{1/2\}\ge\frac{2\sqrt{q(1-q)}}{1+2\sqrt{q(1-q)}} ,
+\]
+with equality for the generator which takes two values in the ratio
+\(r=(1-q)/q\), the smaller one with probability \(\sqrt r/(1+\sqrt r)\).
+\end{corollary}
+
+\begin{proof}
+The first part is Theorem~\ref{thm:trianglefree}. In the second,
+\(m=(1-c_0)/2\). For the generator, \(v_i\) is proportional to
+\(\sqrt{a_i}p_i\), and the two coordinates are equal.
+\end{proof}
+
+For \(\nu\{0\}=\nu\{1\}=0\) the necessary condition \eqref{eq:old} amounts to
+\(c_0\ge\sqrt{q(1-q)}/(1+\sqrt{q(1-q)})\), which is strictly weaker; see
+Figure~\ref{fig:one}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\linewidth,height=0.47\linewidth,xmin=0,xmax=0.5,
+ymin=0,ymax=0.55,xtick={0,0.1,0.2,0.3,0.4,0.5},xlabel={\(q\)},ylabel={\(\nu\{1/2\}\)},
+legend pos=south east,legend cell align=left,legend style={font=\small}]
+\addplot[thick,black,domain=0.0005:0.5,samples=200]
+{2*sqrt(x*(1-x))/(1+2*sqrt(x*(1-x)))};
+\addlegendentry{extendible on and above this curve}
+\addplot[thick,black,dashed,domain=0.0005:0.5,samples=200]
+{sqrt(x*(1-x))/(1+sqrt(x*(1-x)))};
+\addlegendentry{equality in \eqref{eq:old}}
+\addplot[only marks,mark=*,black] coordinates {(0.2,0.3333333)};
+\addplot[only marks,mark=o,black] coordinates {(0.2,0.4444444)};
+\end{axis}
+\end{tikzpicture}
+\caption{Atoms at \(q,1/2,1-q\) only. Between the curves \eqref{eq:old} holds
+but there is no extension. The filled point is the first example of
+Section~\ref{sec:examples}, the open one its boundary case.}\label{fig:one}
+\end{figure}
+
+The only two-element sets \(R\) not covered by
+Theorem~\ref{thm:trianglefree} are \(R=\{r,r^2\}\).
+
+\begin{theorem}\label{thm:resonant}
+Let \(\nu\) be supported on \(\{0,1/2,1,q_r,1-q_r,q_{r^2},1-q_{r^2}\}\), where
+\(r>1\), and put \(x=c_r\ge0\), \(y=c_{r^2}\ge0\). Then \(C\) is infinitely
+extendible if and only if \(c_0\ge\Phi(x,y)\), where
+\phantomsection\label{def:Phi}
+\begin{equation}\label{eq:Phi}
+\Phi(x,y)=\begin{cases}2x-2y,&x\ge4y,\\ 2y+x^2/(4y),&x<4y.\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Remark~\ref{rem:enlarge} we may use the levels \(1,r,r^2\) even if one of
+the masses vanishes. Then \(D\) satisfies \(D_{12}+D_{23}=x\) and
+\(D_{13}=y\). Reversing the order of the indices preserves complete
+positivity and the constraints, so after averaging we find a positive
+semidefinite matrix
+\[
+D=\begin{pmatrix}\alpha&x/2&y\\x/2&\beta&x/2\\y&x/2&\alpha\end{pmatrix}
+\]
+with trace \(c_0\). Its eigenvalue on \((1,0,-1)\) is \(\alpha-y\). On the
+orthogonal complement it is given by
+\(\bigl(\begin{smallmatrix}\alpha+y&x/\sqrt2\\x/\sqrt2&\beta
+\end{smallmatrix}\bigr)\). With \(t=\alpha+y\) we get \(t\ge2y\) and
+\(t\beta\ge x^2/2\). If \(t=0\), then \(x=y=0\). If \(t>0\), then
+\[
+c_0=2t-2y+\beta\ge2t-2y+\frac{x^2}{2t},
+\]
+and the minimum of the right-hand side over \(t\ge2y\) is \(\Phi(x,y)\).
+
+Conversely, if \(x\ge4y\), take
+\[
+\sqrt y\,(1,2,1),\qquad\sqrt{(x-4y)/2}\,(1,1,0),\qquad
+\sqrt{(x-4y)/2}\,(0,1,1).
+\]
+These give the prescribed sums with trace \(2x-2y\). If \(x<4y\), one vector
+is enough, namely
+\[
+v=\Bigl(\sqrt y,\ \frac{x}{2\sqrt y},\ \sqrt y\Bigr),
+\]
+which has trace \(2y+x^2/(4y)\). In both cases add a term at the level \(1\) alone to raise
+the trace to \(c_0\).
+\end{proof}
+
+The extendible region for \(R=\{r,r^2\}\) is drawn in Figure~\ref{fig:two}.
+Its boundary is a segment of the line \(c_r-c_{r^2}=c_0/2\) followed by an arc
+of an ellipse, and it lies between the line \(c_r+c_{r^2}=c_0/2\) and the
+bounds for the single ratios, touching them only at
+\((c_r,c_{r^2})=(c_0/2,0)\), \((0,c_0/2)\) and \((c_0/\sqrt2,c_0/4)\).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth,height=0.60\linewidth,xmin=0,xmax=1.08,
+ymin=0,ymax=1.08,xlabel={\(c_r/c_0\)},ylabel={\(c_{r^2}/c_0\)},
+legend cell align=left,legend style={font=\small,at={(1.04,1)},anchor=north west}]
+\addplot[fill=black!15,draw=none,forget plot] coordinates
+{(0,0) (0.5,0) (0.6666667,0.1666667) (0.6928203,0.2) (0.7071068,0.25)
+(0.6928203,0.3) (0.6666667,0.3333333) (0.6,0.3822876) (0.5,0.4267767)
+(0.4,0.4561553) (0.3,0.4763846) (0.2,0.4897916) (0,0.5)} \closedcycle;
+\addplot[thick,black,domain=0:0.1666667,samples=40] ({0.5+x},{x});
+\addlegendentry{\(\Phi(c_r,c_{r^2})=c_0\)}
+\addplot[thick,black,domain=0.1666667:0.5,samples=200,forget plot]
+({2*sqrt(max(0,x*(1-2*x)))},{x});
+\addplot[black,dashed] coordinates {(0.7071068,0) (0.7071068,0.5) (0,0.5)};
+\addlegendentry{bounds of Theorem~\ref{thm:chain}}
+\addplot[black,dashdotted] coordinates {(1,0) (1,1) (0,1)};
+\addlegendentry{bounds \eqref{eq:old}}
+\addplot[black,dotted,thick] coordinates {(0.5,0) (0,0.5)};
+\addlegendentry{\(2(c_r+c_{r^2})=c_0\)}
+\addplot[only marks,mark=*,black,forget plot] coordinates
+{(0.6666667,0.3333333)};
+\end{axis}
+\end{tikzpicture}
+\caption{The case \(R=\{r,r^2\}\). The shaded region consists of the
+extendible copulas. Below the dotted line condition \eqref{eq:joint} holds;
+it is sufficient here but not necessary. The marked point is the third example
+of Section~\ref{sec:examples}.}\label{fig:two}
+\end{figure}
+
+\section{The semidefinite relaxation}\label{sec:sdp}
+
+\phantomsection\label{def:DNN}Let \(\DNN_n\) be the cone of positive
+semidefinite \(n\times n\) matrices with non-negative entries. It contains
+\(\CP_n\), and membership in it is a semidefinite condition.
+\phantomsection\label{def:G}Let \(G\) be the graph on \(\{1,\dots,n\}\) in
+which \(i<j\) are adjacent when \(a_j/a_i\in R\).
+
+\begin{proposition}\label{prop:graph}
+If \(G\) has no cycle of odd length at least five, then
+Theorem~\ref{thm:cp} holds with \(\DNN_n\) in place of \(\CP_n\). This applies
+whenever \(|R|\le3\), that is, when \(\nu\) has at most three pairs
+\(\{q,1-q\}\) of atoms outside \(\{0,1/2,1\}\).
+\end{proposition}
+
+\begin{proof}
+Necessity is clear. Let \(D\in\DNN_n\) satisfy
+\eqref{eq:trace}--\eqref{eq:edges}. The graph of the non-zero off-diagonal
+entries of \(D\) is contained in \(G\), so it has no odd cycle of length at
+least five. A doubly non-negative matrix with such a graph is completely
+positive \cite{KB}. If \(|R|\le3\), then \(n\le4\) and \(G\) has no cycle of
+length five or more; in this case the statement goes back to \cite{MM}.
+\end{proof}
+
+With four pairs of atoms this can fail. For \(R=\{r,r^2,r^3,r^4\}\) every two
+of the levels \(1,r,\dots,r^4\) have their ratio in \(R\), so that \(G\) is the
+complete graph on five vertices, with the edges falling into the four classes
+of Figure~\ref{fig:graph}.
+
+
+\begin{proposition}\label{prop:horn}
+Let \(r>1\) and \(R=\{r,r^2,r^3,r^4\}\).
+\begin{enumerate}
+\item If \(C\) is infinitely extendible, then
+\begin{equation}\label{eq:horn}
+c_0-2c_r+2c_{r^2}+2c_{r^3}-2c_{r^4}\ge0 .
+\end{equation}
+\item There are spectral measures with this set \(R\) for which some
+\(D\in\DNN_5\) satisfies \eqref{eq:trace}--\eqref{eq:edges} although \(C\) is
+not infinitely extendible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:K}Let \(K\) be the \(5\times5\) matrix due to
+A.~Horn, see \cite{HN}: \(K_{ij}=-1\) if \(|i-j|\in\{1,4\}\), and \(K_{ij}=1\) otherwise.
+It is copositive, that is, \(z^{\mathsf T}Kz\ge0\) for \(z\in[0,\infty)^5\).
+Indeed,
+\[
+z^{\mathsf T}Kz=(z_1-z_2+z_3+z_4-z_5)^2+4z_2z_4+4z_3(z_5-z_4),
+\]
+which settles the case \(z_5\ge z_4\); the case \(z_4\ge z_5\) follows from
+the symmetry of the five-cycle that exchanges \(z_4\) with \(z_5\) and
+\(z_1\) with \(z_3\).
+
+(1) Take \(D\) as in Theorem~\ref{thm:cp}, on the levels
+\(1,r,r^2,r^3,r^4\). Then \(\sum_{i,j}K_{ij}D_{ij}\ge0\). The pairs
+\(i<j\) with \(j-i=k\) are exactly those with \(a_j/a_i=r^k\), and \(K_{ij}\)
+depends only on \(j-i\). So the sum is the left-hand side of \eqref{eq:horn}.
+
+(2) \phantomsection\label{def:M}Let \(M\) be the symmetric circulant matrix with first row
+\((1,\tfrac35,0,0,\tfrac35)\), let \(J\) be the matrix of ones, and let
+\(D=\lambda(M+J/10)\) with \(\lambda>0\). The eigenvalues
+\(1+\tfrac65\cos(2\pi k/5)\) of \(M\) are positive, so \(D\in\DNN_5\). Its
+trace and diagonal sums are
+\[
+(c_0,c_r,c_{r^2},c_{r^3},c_{r^4})=
+\lambda\Bigl(\frac{11}{2},\frac{14}5,\frac3{10},\frac15,\frac7{10}\Bigr).
+\]
+For \(\lambda\) small these numbers come from a spectral measure, with
+\(m_\rho=(1+\rho)c_\rho/(2\sqrt\rho)\) for \(\rho\in R\) and the remaining mass
+placed equally at \(0\) and \(1\). The left-hand side of \eqref{eq:horn}
+equals \(-\lambda/2\), so \(C\) is not extendible.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \i/\ang/\lab in {1/90/1,2/18/r,3/-54/r^2,4/-126/r^3,5/162/r^4}
+  \node[circle,draw,inner sep=1.5pt,minimum size=7mm] (v\i) at (\ang:2.6)
+  {\(\lab\)};
+\foreach \a/\b in {1/2,2/3,3/4,4/5} \draw[very thick] (v\a)--(v\b);
+\foreach \a/\b in {1/3,2/4,3/5} \draw[thick,dashed] (v\a)--(v\b);
+\foreach \a/\b in {1/4,2/5} \draw[thick,dotted] (v\a)--(v\b);
+\draw[thin] (v1)--(v5);
+\begin{scope}[shift={(4.2,0.9)}]
+\draw[very thick] (0,0)--(0.9,0) node[right] {ratio \(r\), \(K_{ij}=-1\)};
+\draw[thick,dashed] (0,-0.6)--(0.9,-0.6)
+  node[right] {ratio \(r^2\), \(K_{ij}=1\)};
+\draw[thick,dotted] (0,-1.2)--(0.9,-1.2)
+  node[right] {ratio \(r^3\), \(K_{ij}=1\)};
+\draw[thin] (0,-1.8)--(0.9,-1.8) node[right] {ratio \(r^4\), \(K_{ij}=-1\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The graph \(G\) for \(R=\{r,r^2,r^3,r^4\}\). The sum of the entries of
+\(D\) over each class of edges is prescribed, and the matrix \(K\) of
+Proposition~\ref{prop:horn} is constant on each class, which is why
+\(\sum K_{ij}D_{ij}\) is determined by \(\nu\).}\label{fig:graph}
+\end{figure}
+
+\section{Examples}\label{sec:examples}
+
+All measures below are symmetric.
+
+\begin{example}
+Let \(\nu\) have mass \(1/3\) at each of \(1/5,1/2,4/5\). Then \(R=\{4\}\),
+\(c_0=1/3\) and \(c_4=4/15\). Condition \eqref{eq:old} holds, since
+\(c_4\le c_0\), but Corollary~\ref{cor:one} requires \(c_0\ge8/15\). The
+copula is exchangeable and not extendible. With masses \(5/18,4/9,5/18\) at
+the same points one reaches the boundary: the corresponding generator takes
+the values \(1/2\) and \(2\) with probabilities \(2/3\) and \(1/3\).
+\end{example}
+
+\begin{example}
+Let \(\nu\) have mass \(1/3\) at \(1/2\) and mass \(1/6\) at each of
+\(1/10,1/5,4/5,9/10\). Now \(R=\{4,9\}\), \(c_4=2/15\) and \(c_9=1/10\).
+Each of the bounds \(2c_r\le c_0\) of Theorem~\ref{thm:chain} holds, but
+Theorem~\ref{thm:trianglefree} requires \(c_0\ge7/15\). So the bounds for the
+single ratios do not add up to a sufficient condition.
+\end{example}
+
+\begin{example}
+The generator taking the values \(1/4,1,4\) with probabilities
+\(4/7,2/7,1/7\) has
+\[
+\nu\{\tfrac12\}=\frac{12}{49},\quad
+\nu\{\tfrac15\}=\nu\{\tfrac45\}=\frac{10}{49},\quad
+\nu\{\tfrac1{17}\}=\nu\{\tfrac{16}{17}\}=\frac{17}{98}.
+\]
+Here \(R=\{4,16\}\), \(c_4=8/49\), \(c_{16}=4/49\) and
+\(c_0=\Phi(c_4,c_{16})=12/49\), which is smaller than
+\(2(c_4+c_{16})=24/49\). So the hypothesis of
+Theorem~\ref{thm:trianglefree} cannot be dropped, and \(2c_r\le c_0\) may
+fail when \(r^2\in R\).
+\end{example}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+Find an effective test for infinite extendibility when \(\nu\) is not finitely
+supported, for instance when it has a continuous density. The extendible
+spectral measures are the mixtures
+\(b\nu_0+(1-b)\int\nu_F\,\Lambda(dF)\) of Theorem~\ref{thm:canonical}, and one
+expects a criterion in terms of completely positive kernels indexed by the
+ratios, but the normalisation by the smallest level used above is then lost.
+\end{problem}
+
+\begin{problem}
+Describe the finite sets \(R\) of numbers larger than one for which
+\(\DNN_n\) can replace \(\CP_n\) in Theorem~\ref{thm:cp} for every \(\nu\)
+with ratio set \(R\). By Proposition~\ref{prop:graph} this holds when \(G\)
+has no odd cycle of length five or more, and by Proposition~\ref{prop:horn} it
+fails for \(\{r,r^2,r^3,r^4\}\). For other graphs with a long odd cycle the
+proof of Proposition~\ref{prop:graph} stops: some doubly non-negative matrix
+with graph \(G\) is not completely positive, but \eqref{eq:edges} prescribes
+only sums of entries with a common ratio, and another matrix with the same sums
+may be completely positive.
+\end{problem}
+
+\begin{problem}
+Find a criterion of the same kind for \(d\)-variate extreme-value copulas with
+\(d\ge3\). For atoms in the interior of the simplex the computation in
+\eqref{eq:tilt} leads to completely positive tensors of order \(d\). The faces
+of the simplex involve further powers of the probability that a generator
+vanishes, and we do not know how to encode all of them at once.
+\end{problem}
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported by
+Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25),
+and by Axia through the BRAG Research Partnership. The project also
+acknowledges computational resources provided in part by Google Cloud through
+its education credits program (credit 530550103). The use of Claude in this
+work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at
+Convex Nexus Capital. Convex Nexus Capital is included in the funding
+declaration.
+
+\section*{Code and data availability}
+The program \texttt{check\_criterion.py} accompanies the paper at
+\url{https://github.com/yspennstate/extreme-value-copula-extendibility}. It
+uses the standard library of Python~3 and checks the construction in the proof
+of Theorem~\ref{thm:cp}, the vectors of Theorems~\ref{thm:chain}
+and~\ref{thm:resonant}, the matrices of Proposition~\ref{prop:horn}, the
+examples and the curves in the figures. The theorems use no numerical data.
+Math Brain, a shared memory in which claims and proofs are recorded and looked
+up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math
+Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{\large Declaration of generative AI use}
+Two AI systems were used. OpenAI Codex, working on Mai's question, obtained
+the completely positive criterion (Theorem~\ref{thm:cp}), the reduction to
+extensions in the extreme-value family (Lemma~\ref{lem:bridge}), the bounds and
+explicit criteria of Section~\ref{sec:explicit} and the examples, and wrote an
+account of them. Claude Sonnet~5.6 (Anthropic), run through Claude Code,
+checked these proofs, included the statement for min-stable laws
+(Corollary~\ref{cor:minstable}), the semidefinite criterion and the example
+with four pairs of atoms (Section~\ref{sec:sdp}), searched the literature,
+wrote the program and ran it on a Mac mini, drew the figures and wrote the text
+of the paper.
+
+The question is Mai's. The work rests on the representation theorem of Mai and
+Scherer and of Mai, on the spectral representation of extreme-value copulas,
+and on the results of Maxfield and Minc, Hall and Newman, and Kogan and Berman
+on completely positive and copositive matrices.
+
+The author takes full responsibility for the content.
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain
+program~\cite{MathBrainPaper,MathBrainRepo}, on which the AI agents OpenAI
+Codex and Claude (Anthropic) work. The project uses the Brain
+framework~\cite{BrainFramework} to connect mathematical arguments, tests and
+independent reviews. The Math Brain research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+\bibitem{BSM} A.~Berman and N.~Shaked-Monderer, \emph{Completely positive
+matrices}, World Scientific, River Edge, 2003.
+
+\bibitem{GS} G.~Gudendorf and J.~Segers, Extreme-value copulas, in
+\emph{Copula theory and its applications}, Lect. Notes Stat. \textbf{198},
+Springer, Berlin, 2010, 127--145.
+
+\bibitem{HN} M.~Hall and M.~Newman, Copositive and completely positive
+quadratic forms, \emph{Proc. Cambridge Philos. Soc.} \textbf{59} (1963),
+329--339.
+
+\bibitem{KB} N.~Kogan and A.~Berman, Characterization of completely positive
+graphs, \emph{Discrete Math.} \textbf{114} (1993), 297--304.
+
+\bibitem{MaiHabil} J.-F.~Mai, \emph{Multivariate exponential distributions
+with latent factor structure and related topics}, Habilitation thesis,
+Technical University of Munich, 2014.
+\url{https://mediatum.ub.tum.de/1236170}.
+
+\bibitem{MaiCanonical} J.-F.~Mai, Canonical spectral representation for
+exchangeable max-stable sequences, \emph{Extremes} \textbf{23} (2020),
+151--169; arXiv:1809.05338.
+
+\bibitem{MaiSurvey} J.-F.~Mai, The infinite extendibility problem for
+exchangeable real-valued random vectors, \emph{Probab. Surv.} \textbf{17}
+(2020), 677--753; arXiv:1907.04054.
+
+\bibitem{MaiBounds} J.-F.~Mai, Sharp bounds on the survival function of
+exchangeable min-stable multivariate exponential sequences,
+\emph{Depend. Model.} \textbf{12} (2024), 20230110.
+
+\bibitem{MaiSchererIDT} J.-F.~Mai and M.~Scherer, Characterization of
+extendible distributions with exponential minima via processes that are
+infinitely divisible with respect to time, \emph{Extremes} \textbf{17} (2014),
+77--95.
+
+\bibitem{MaiScherer} J.-F.~Mai and M.~Scherer, On the structure of
+exchangeable extreme-value copulas, \emph{J. Multivariate Anal.} \textbf{180}
+(2020), 104670; arXiv:1909.09438.
+
+\bibitem{MM} J.~E.~Maxfield and H.~Minc, On the matrix equation \(X'X=A\),
+\emph{Proc. Edinburgh Math. Soc.} \textbf{13} (1962), 125--129.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{ShmaloOrder} Y.~Shmalo, \emph{A binary moment criterion for infinite
+extendibility of order-statistic product densities}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24717965}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable
+Memory for Multi-Agent Mathematical Research}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup
+\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(C\) & exchangeable bivariate extreme-value copula & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:C]{\pageref*{def:C}}\\
+\addlinespace[3pt]
+\(\ell\) & stable tail dependence function of \(C\) & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:l]{\pageref*{def:l}}\\
+\addlinespace[3pt]
+\(\nu\) & spectral measure of \(C\) & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:nu]{\pageref*{def:nu}}\\
+\addlinespace[3pt]
+infinitely extendible & pairs from an exchangeable sequence have law \(C\) & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:ext]{\pageref*{def:ext}}\\
+\addlinespace[3pt]
+\(e\), \(c_0\) & mass of \(\nu\) at the two endpoints and at \(1/2\) & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:data]{\pageref*{def:data}}\\
+\addlinespace[3pt]
+\(R\), \(r\) & ratios \((1-q)/q\) of atoms \(q<1/2\), and one of them & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:data]{\pageref*{def:data}}\\
+\addlinespace[3pt]
+\(q_r\), \(m_r\), \(c_r\) & atom of ratio \(r\), its mass, the rescaled mass & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:data]{\pageref*{def:data}}\\
+\addlinespace[3pt]
+\(V\), \(a_i\), \(n\) & the set \(\{1\}\cup R\), its elements in order, their number & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:V]{\pageref*{def:V}}\\
+\addlinespace[3pt]
+\(\CP_n\), \(D\) & cone of completely positive matrices and a matrix in it & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:CP]{\pageref*{def:CP}}\\
+\addlinespace[3pt]
+\(C_k\), \(\ell_d\) & law of \(k\) terms, its tail dependence function & \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:Ck]{\pageref*{def:Ck}}\\
+\addlinespace[3pt]
+\(g_{t,k}\), \(g_k\) & scaled tail probabilities and their limits & \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:g]{\pageref*{def:g}}\\
+\addlinespace[3pt]
+\(h_{T,k}\), \(h_k\) & logarithmic averages and their limits & \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:h]{\pageref*{def:h}}\\
+\addlinespace[3pt]
+\(b\), \(\Lambda\), \(F\), \(\E_F\) & data of Mai's representation & \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:canon]{\pageref*{def:canon}}\\
+\addlinespace[3pt]
+\(\nu_F\) & spectral measure of the generator with law \(F\) & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:nuF]{\pageref*{def:nuF}}\\
+\addlinespace[3pt]
+\(\theta\), \(s\), \(p_i\), \(\mu\) & positivity chance, least atom, level law, mean & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:theta]{\pageref*{def:theta}}\\
+\addlinespace[3pt]
+\(v\), \(v_i\) & tilted generator vector, or a factor of \(D\) & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:v]{\pageref*{def:v}}\\
+\addlinespace[3pt]
+\(\sigma\), \(\tau\), \(w\) & two weighted sums of \(v\) and the mixture weight & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:w]{\pageref*{def:w}}\\
+\addlinespace[3pt]
+\(N_r\) & one plus the run of powers of \(r\) in \(R\) & \hyperref[sec:explicit]{\ref*{sec:explicit}} & \hyperref[def:N]{\pageref*{def:N}}\\
+\addlinespace[3pt]
+\(\Phi\) & smallest admissible \(c_0\) when \(R=\{r,r^2\}\) & \hyperref[sec:explicit]{\ref*{sec:explicit}} & \hyperref[def:Phi]{\pageref*{def:Phi}}\\
+\addlinespace[3pt]
+\(\DNN_n\) & positive semidefinite matrices with non-negative entries & \hyperref[sec:sdp]{\ref*{sec:sdp}} & \hyperref[def:DNN]{\pageref*{def:DNN}}\\
+\addlinespace[3pt]
+\(U_j\) & exchangeable uniform sequence, two uses & \hyperref[sec:introduction]{\ref*{sec:introduction}}, \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:ext]{\pageref*{def:ext}}, \hyperref[def:canon]{\pageref*{def:canon}}\\
+\addlinespace[3pt]
+\(A\), \(z\) & Pickands function of \(C\) and its argument & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:A]{\pageref*{def:A}}\\
+\addlinespace[3pt]
+\(\mathsf T\) & transpose of a vector or matrix & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:CP]{\pageref*{def:CP}}\\
+\addlinespace[3pt]
+\(\Pp\), \(\E\) & probability and expectation & \hyperref[sec:extension]{\ref*{sec:extension}} & \hyperref[def:Pp]{\pageref*{def:Pp}}\\
+\addlinespace[3pt]
+\(X\), \(Y\) & independent variables with law \(F\) & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:XY]{\pageref*{def:XY}}\\
+\addlinespace[3pt]
+\(G\) & graph of the pairs of levels with ratio in \(R\) & \hyperref[sec:sdp]{\ref*{sec:sdp}} & \hyperref[def:G]{\pageref*{def:G}}\\
+\addlinespace[3pt]
+\(K\) & the Horn matrix & \hyperref[sec:sdp]{\ref*{sec:sdp}} & \hyperref[def:K]{\pageref*{def:K}}\\
+\addlinespace[3pt]
+\(q\), \(x\), \(y\) & a point of \([0,1]\) and the two arguments of \(\ell\) & \hyperref[sec:introduction]{\ref*{sec:introduction}} & \hyperref[def:nu]{\pageref*{def:nu}}\\
+\addlinespace[3pt]
+\(\nu_0\), \(\delta_0\), \(\delta_1\) & the average of the unit masses at \(0\) and \(1\) & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:nuzero]{\pageref*{def:nuzero}}\\
+\addlinespace[3pt]
+\(Y_j\), \(Z^{(0)}_j\), \(Z^{(\alpha)}_j\), \(Z_j\) & variables from which the extension is built & \hyperref[sec:proof]{\ref*{sec:proof}} & \hyperref[def:Z]{\pageref*{def:Z}}\\
+\addlinespace[3pt]
+\(M\), \(J\) & circulant and all-ones matrices of the example & \hyperref[sec:sdp]{\ref*{sec:sdp}} & \hyperref[def:M]{\pageref*{def:M}}\\
+\addlinespace[3pt]
+\end{longtable}
+\endgroup
+\end{document}

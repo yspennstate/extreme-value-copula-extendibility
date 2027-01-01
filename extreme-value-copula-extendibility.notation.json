@@ -1,0 +1,447 @@
+{
+  "labels": {
+    "def:A": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:C": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:CP": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:Ck": [
+      "2",
+      "3",
+      "section*.10"
+    ],
+    "def:DNN": [
+      "5",
+      "8",
+      "section*.25"
+    ],
+    "def:G": [
+      "5",
+      "8",
+      "section*.26"
+    ],
+    "def:K": [
+      "5",
+      "9",
+      "section*.27"
+    ],
+    "def:M": [
+      "5",
+      "9",
+      "section*.28"
+    ],
+    "def:N": [
+      "4",
+      "6",
+      "section*.23"
+    ],
+    "def:Phi": [
+      "4.4",
+      "7",
+      "section*.24"
+    ],
+    "def:Pp": [
+      "2",
+      "4",
+      "section*.13"
+    ],
+    "def:V": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:XY": [
+      "3.1",
+      "4",
+      "section*.15"
+    ],
+    "def:Z": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "def:canon": [
+      "2.3",
+      "4",
+      "section*.14"
+    ],
+    "def:data": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:ext": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:g": [
+      "2",
+      "3",
+      "section*.11"
+    ],
+    "def:h": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "def:l": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:nu": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:nuF": [
+      "1",
+      "4",
+      "section*.16"
+    ],
+    "def:nuzero": [
+      "3",
+      "4",
+      "section*.17"
+    ],
+    "def:theta": [
+      "3",
+      "4",
+      "section*.18"
+    ],
+    "def:v": [
+      "3",
+      "5",
+      "section*.20"
+    ],
+    "def:w": [
+      "3",
+      "5",
+      "section*.21"
+    ],
+    "sec:explicit": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:extension": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:introduction": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:proof": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:sdp": [
+      "5",
+      "8",
+      "section.5"
+    ]
+  },
+  "pdf": "360677a5c37295acf6e0f8b90d0892f6a667dcdebd55ec1f08bf7d4e7b0fc3f3",
+  "review": {
+    "items": {
+      "64:\\alpha@sec:proof": {
+        "reason": "summation index over the terms of the factorisation",
+        "row": 0
+      },
+      "64:a@sec:introduction": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 8
+      },
+      "64:m@sec:explicit": {
+        "reason": "local abbreviation for one atom mass in a corollary",
+        "row": 0
+      },
+      "66:U_1@sec:extension": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 21
+      },
+      "66:Z^{(0)}_1@sec:proof": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 30
+      },
+      "70:A'": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:B": {
+        "reason": "bound Borel set argument of the displayed measure",
+        "row": 0
+      },
+      "70:D_{ij}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 9
+      },
+      "70:K_{ij}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 27
+      },
+      "70:L": {
+        "reason": "local number of vertices of a path in one proof",
+        "row": 0
+      },
+      "70:N": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 18
+      },
+      "70:T": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 12
+      },
+      "70:U_2": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 21
+      },
+      "70:U_k": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 21
+      },
+      "70:X_1": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:X_j": {
+        "reason": "independent variables named in the statement that uses them",
+        "row": 0
+      },
+      "70:Y_1": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:Y_2": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:\\DNN_5": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 20
+      },
+      "70:\\Pp_F": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 13
+      },
+      "70:\\beta": {
+        "reason": "central entry of the averaged matrix inside one proof",
+        "row": 0
+      },
+      "70:\\lambda": {
+        "reason": "positive scaling factor chosen inside an example proof",
+        "row": 0
+      },
+      "70:\\mathbf": {
+        "reason": "standard indicator notation for an event",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "the usual circle constant in a cosine",
+        "row": 0
+      },
+      "70:\\rho": {
+        "reason": "running element of the set of ratios inside one proof",
+        "row": 0
+      },
+      "70:\\tr": {
+        "reason": "standard trace operator of a square matrix",
+        "row": 0
+      },
+      "70:a_j": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 8
+      },
+      "70:c": {
+        "reason": "positive scaling constant used only for homogeneity",
+        "row": 0
+      },
+      "70:c_4": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:c_{16}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:c_{r^2}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:c_{r^3}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:c_{r^4}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:d": {
+        "reason": "dimension, an ordinary counting integer in statements",
+        "row": 0
+      },
+      "70:e^s": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 12
+      },
+      "70:e^{-tx_j}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 11
+      },
+      "70:g_d": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 11
+      },
+      "70:i": {
+        "reason": "ordinary matrix index in sums and entries",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "ordinary index of sequence terms and matrix entries",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 10
+      },
+      "70:q_{r^2}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 7
+      },
+      "70:r^2": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 6
+      },
+      "70:r^3": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 6
+      },
+      "70:r^4": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 6
+      },
+      "70:r^{L-1}": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:r^{N-1}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 18
+      },
+      "70:t": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 11
+      },
+      "70:t^{-1}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 11
+      },
+      "70:target-row-15@def:theta": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 15
+      },
+      "70:target-row-16@def:v": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 16
+      },
+      "70:target-row-21@def:ext,def:canon": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 21
+      },
+      "70:target-row-23@def:CP": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 23
+      },
+      "70:target-row-24@def:Pp": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 24
+      },
+      "70:target-row-8@def:V": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 8
+      },
+      "70:target-row-9@def:CP": {
+        "reason": "the row lists an indexed form of symbols introduced at its passage",
+        "row": 9
+      },
+      "70:u": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 1
+      },
+      "70:v^\\mathsfT": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 23
+      },
+      "70:v^{(\\alpha)}": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 16
+      },
+      "70:v_i^2": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 16
+      },
+      "70:v_j": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 16
+      },
+      "70:w_\\alpha": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 17
+      },
+      "70:x^2": {
+        "reason": "square of the local variable in one formula",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:x_j": {
+        "reason": "coordinates of the argument of the function",
+        "row": 0
+      },
+      "70:z^\\mathsfT": {
+        "reason": "covered by the table row for the underlying symbol",
+        "row": 23
+      },
+      "70:z_1": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:z_2": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:z_3": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:z_4": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      },
+      "70:z_5": {
+        "reason": "local variable or derived expression explained where it appears",
+        "row": 0
+      }
+    },
+    "source": "4d7a35d5fa3c2f074f6604facf69eab705ba1f9b7992b9a9c5241cbac4f496c1"
+  },
+  "source": "4d7a35d5fa3c2f074f6604facf69eab705ba1f9b7992b9a9c5241cbac4f496c1",
+  "version": "1.0"
+}
